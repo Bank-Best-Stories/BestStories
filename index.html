@@ -102,6 +102,16 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
 .progress{background:rgba(74,44,51,.15)}
 .progress i{background:linear-gradient(90deg,#f9a8b8,#2d8c8c)}
 .count,.foot{color:#6e4a52}
+
+.carousel{position:relative;margin-top:14px}
+.carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-track img{flex:0 0 100%;width:100%;scroll-snap-align:start;display:block}
+.carousel-nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
+.carousel-nav button{border:0;border-radius:12px;padding:10px 16px;font-weight:bold;background:linear-gradient(90deg,#d96b84,#2d8c8c);color:#fff;cursor:pointer}
+.carousel-count{font-weight:bold;color:#1f7a7a}
+.komik-musik{width:100%;margin-top:12px}
+.komik-loading{padding:28px 10px;text-align:center;color:#7a5560}
 </style>
 </head>
 <body>
@@ -120,37 +130,43 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
       <button class="version-tab" id="tabKomik" type="button" onclick="setVersion('komik')" aria-selected="false">
         <span class="v-icon">📖</span>
         <span class="v-name">Versi Komik</span>
-        <span class="v-desc">Semua cerita jadi komik carousel 10 slide per episode yang bisa digeser dengan musik di Instagram, Threads, dan TikTok.</span>
+        <span class="v-desc">Semua cerita jadi komik carousel 10 slide per episode yang bisa digeser dengan musik, tayang serentak di web dan semua akun.</span>
       </button>
     </div>
     <div id="chatSection">
       <div id="storyList"></div>
     </div>
-    <div id="comicSection" class="hidden">
+    <div id="comicSection" class="hidden"><p class="sub">Komik web tayang serentak dengan Instagram, Threads, TikTok, dan Facebook pada jadwal episode itu: pukul 20.55 WIB, 1 episode sehari berurutan. Episode 1 di bawah ini penyusulan agar serentak dengan yang sudah tayang di semua akun.</p>
       <div class="comic-card"><div class="comic-body">
-        <div class="meta">REMAKE EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK &bull; MENYUSUL 31 DESEMBER 2026 PUKUL 20.55 WIB</div>
+        <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK SEMUA TENTANGMU &bull; SUDAH TAYANG</div>
         <div class="name">Ibu di Kasur Sebelah, Calon Mertuaku</div>
-        <div class="desc">Versi remake: Mbak Holiday tidak berhijab, rambut hitam panjang bergelombang, masuk RS sendirian lalu dijodohkan Ibu di kasur sebelah dengan Mas Rizky, padahal keyakinannya berbeda dengan keluarga Mas Rizky. Komik remake Episode 1 tayang 31 Desember 2026 pukul 20.55 WIB di Instagram, Threads, dan TikTok Portal Bank Best, dalam format carousel 10 slide yang bisa digeser dengan musik, bukan video slideshow. Tautan versi terbaru ditampilkan di sini sesudah tayang. Versi WA Universe remake sudah bisa dibaca sekarang.</div>
+        <div class="desc">Versi remake: Mbak Holiday tidak berhijab, rambut hitam panjang bergelombang, masuk RS sendirian lalu dijodohkan Ibu di kasur sebelah dengan Mas Rizky, padahal keyakinannya berbeda dengan keluarga Mas Rizky. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe remake juga bisa dibaca di tab sebelah.</div>
         <div class="credit">Terinspirasi dari Threads Harilibuuur, lalu dikembangkan oleh Dek M.</div>
+        <div class="carousel" data-komik="ibu" data-musik="semua"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe Remake</button>
       </div></div>
       <div class="comic-card"><div class="comic-body">
-        <div class="meta">UPLOAD ULANG &bull; 10 SLIDE BISA DIGESER + MUSIK &bull; MENYUSUL 29&ndash;30 DESEMBER 2026</div>
+        <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK MASIH TENTANGMU &bull; SUDAH TAYANG</div>
         <div class="name">Senandung Arga &amp; Nara: Lima Lagu, Satu Ikhlas</div>
-        <div class="desc">Arga dan Nara dalam lima lagu, satu ikhlas. Versi komiknya diupload ulang pada 29&ndash;30 Desember 2026 dalam format carousel 10 slide yang bisa digeser dengan musik, bukan video slideshow. Tautan versi upload ulang terbaru ditampilkan di sini sesudah tayang. Versi WA Universe tetap bisa dibaca sekarang.</div>
+        <div class="desc">Arga dan Nara dalam lima lagu, satu ikhlas. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Masih Tentangmu bervokal lagu Bang Best. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
+        
+        <div class="carousel" data-komik="arga" data-musik="masih"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe</button>
       </div></div>
       <div class="comic-card"><div class="comic-body">
-        <div class="meta">UPLOAD ULANG &bull; 10 SLIDE BISA DIGESER + MUSIK &bull; MENYUSUL 29&ndash;30 DESEMBER 2026</div>
+        <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK SEMUA TENTANGMU &bull; SUDAH TAYANG</div>
         <div class="name">Rindu di Musim Gugur</div>
-        <div class="desc"><i>Diblokir di Surabaya, Jatuh Cinta di Telegram.</i> Rindu berjilbab toska, dari Padang, mantap pilih Kodam V Brawijaya, tapi malah diblokir sesudah penempatan Surabaya. Versi komiknya diupload ulang pada 29&ndash;30 Desember 2026 dalam format carousel 10 slide yang bisa digeser dengan musik, bukan video slideshow. Tautan versi upload ulang terbaru ditampilkan di sini sesudah tayang. Versi WA Universe tetap bisa dibaca sekarang.</div>
+        <div class="desc"><i>Diblokir di Surabaya, Jatuh Cinta di Telegram.</i> Rindu berjilbab toska, dari Padang, mantap pilih Kodam V Brawijaya, tapi malah diblokir sesudah penempatan Surabaya. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
+        
+        <div class="carousel" data-komik="rindu" data-musik="semua"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe</button>
       </div></div>
       <div class="comic-card"><div class="comic-body">
-        <div class="meta">VERSI KOMIK &bull; 10 SLIDE BISA DIGESER + MUSIK &bull; MENYUSUL</div>
+        <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK SEMUA TENTANGMU &bull; SUDAH TAYANG</div>
         <div class="name">POV Rizky Ridho: Ibu di Kasur Sebelah</div>
-        <div class="desc">Cerita yang sama dari sisi Mas Rizky. Versi komiknya menyusul berurutan dalam format carousel 10 slide yang bisa digeser dengan musik, bukan video slideshow. Tautan versi terbaru ditampilkan di sini sesudah tayang. Versi WA Universe remake sudah bisa dibaca di tab sebelah.</div>
+        <div class="desc">Cerita yang sama dari sisi Mas Rizky. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe remake juga bisa dibaca di tab sebelah.</div>
         <div class="credit">Terinspirasi dari Threads Harilibuuur, lalu dikembangkan oleh Dek M.</div>
+        <div class="carousel" data-komik="pov" data-musik="semua"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe Remake</button>
       </div></div>
     </div>
@@ -3176,6 +3192,39 @@ function setVersion(v){
   document.getElementById('tabChat').setAttribute('aria-selected',chat?'true':'false');
   document.getElementById('tabKomik').setAttribute('aria-selected',chat?'false':'true');
 }
+</script>
+
+<script>
+(function(){
+ var loaded={};
+ function loadScript(src,cb){if(loaded[src])return cb();var sc=document.createElement('script');sc.src=src;sc.onload=function(){loaded[src]=1;cb()};sc.onerror=function(){cb()};document.head.appendChild(sc)}
+ function initCarousel(el){
+  if(el.dataset.ready)return;el.dataset.ready='1';
+  var key=el.dataset.komik,musik=el.dataset.musik;
+  el.innerHTML='<div class="komik-loading">Memuat komik&hellip;</div>';
+  loadScript('komik/'+key+'-ep1.js',function(){
+   var slides=(window.KOMIK_SLIDES||{})[key]||[];
+   if(!slides.length){el.innerHTML='<div class="komik-loading">Slide belum termuat, coba muat ulang halaman.</div>';return}
+   var track=document.createElement('div');track.className='carousel-track';
+   slides.forEach(function(src,i){var img=document.createElement('img');img.src=src;img.alt='Slide '+(i+1)+' dari '+slides.length;img.loading=i?'lazy':'eager';track.appendChild(img)});
+   var nav=document.createElement('div');nav.className='carousel-nav';
+   nav.innerHTML='<button type="button" aria-label="Slide sebelumnya">&#8592; Sebelumnya</button><span class="carousel-count">1 / '+slides.length+'</span><button type="button" aria-label="Slide berikutnya">Berikutnya &#8594;</button>';
+   var count=nav.querySelector('.carousel-count'),btns=nav.querySelectorAll('button');
+   function idx(){return Math.round(track.scrollLeft/track.clientWidth)}
+   function go(d){var i=Math.max(0,Math.min(slides.length-1,idx()+d));track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})}
+   btns[0].onclick=function(){go(-1)};btns[1].onclick=function(){go(1)};
+   track.onscroll=function(){count.textContent=(idx()+1)+' / '+slides.length};
+   var audio=document.createElement('audio');audio.className='komik-musik';audio.controls=true;audio.loop=true;audio.preload='none';
+   audio.setAttribute('aria-label','Musik komik lagu Bang Best');
+   audio.addEventListener('play',function(){if(!audio.src){loadScript('komik/musik-'+musik+'.js',function(){audio.src=(window.KOMIK_MUSIK||{})[musik]||'';audio.play()})}});
+   el.innerHTML='';el.appendChild(track);el.appendChild(nav);el.appendChild(audio);
+  });
+ }
+ window.initKomik=function(){document.querySelectorAll('.carousel[data-komik]').forEach(initCarousel)};
+ var orig=window.setVersion;
+ if(orig){window.setVersion=function(v){orig(v);if(v==='komik')window.initKomik()}}
+ if(location.hash==='#komik'){window.setVersion('komik')}
+})();
 </script>
 </body>
 </html>
