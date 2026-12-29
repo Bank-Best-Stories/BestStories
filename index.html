@@ -113,6 +113,14 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
 .komik-musik{width:100%;margin-top:6px}
 .komik-musik-label{margin-top:14px;font-weight:bold;color:#1f7a7a;font-size:15px}
 .komik-loading{padding:28px 10px;text-align:center;color:#7a5560}
+.komik-picker{display:grid;gap:14px;margin-top:16px}
+.komik-pilih{display:block;width:100%;text-align:left;border:2px solid rgba(45,140,140,.55);border-radius:20px;padding:20px 18px;background:linear-gradient(145deg,#ffe4e6,#ccfbf1);color:#4a2c33;cursor:pointer;font-family:inherit}
+.komik-pilih:active{transform:scale(.99)}
+.komik-pilih .p-meta{display:block;font-size:12px;font-weight:bold;letter-spacing:.06em;color:#1f7a7a;margin-bottom:6px}
+.komik-pilih .p-name{display:block;font-size:22px;font-weight:bold;line-height:1.25}
+.komik-pilih .p-desc{display:block;margin-top:6px;font-size:14px;color:#7a5560;line-height:1.45}
+.komik-pilih .p-cta{display:block;margin-top:12px;font-weight:bold;color:#c2546e}
+.komik-back{display:block;width:100%;margin:16px 0 4px;border:2px solid rgba(45,140,140,.55);border-radius:14px;padding:13px 16px;background:rgba(255,255,255,.8);color:#1f7a7a;font-weight:bold;font-size:16px;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
@@ -137,8 +145,15 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
     <div id="chatSection">
       <div id="storyList"></div>
     </div>
-    <div id="comicSection" class="hidden"><p class="sub">Komik web tayang serentak dengan Instagram, Threads, TikTok, dan Facebook pada jadwal episode itu: pukul 20.55 WIB, 1 episode sehari berurutan. Episode 1 di bawah ini penyusulan agar serentak dengan yang sudah tayang di semua akun.</p>
-      <div class="comic-card"><div class="comic-body">
+    <div id="comicSection" class="hidden"><p class="sub">Komik web tayang serentak dengan Instagram, Threads, TikTok, dan Facebook pada jadwal episode itu: pukul 20.55 WIB, 1 episode sehari berurutan. Pilih judulnya dulu, baru komiknya muncul.</p>
+      <div id="komikPicker" class="komik-picker" role="list" aria-label="Pilih judul komik">
+        <button class="komik-pilih" type="button" onclick="pilihKomik('ibu')"><span class="p-meta">EPISODE 1 &bull; MUSIK SEMUA TENTANGMU</span><span class="p-name">Ibu di Kasur Sebelah</span><span class="p-desc">Ibu di Kasur Sebelah, Calon Mertuaku &mdash; versi remake Mbak Holiday &amp; Mas Rizky.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
+        <button class="komik-pilih" type="button" onclick="pilihKomik('arga')"><span class="p-meta">EPISODE 1 &bull; MUSIK MASIH TENTANGMU</span><span class="p-name">Senandung Arga &amp; Nara</span><span class="p-desc">Lima lagu, satu ikhlas. Arga dan Nara dalam lagu-lagu Bang Best.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
+        <button class="komik-pilih" type="button" onclick="pilihKomik('rindu')"><span class="p-meta">EPISODE 1 &bull; MUSIK SEMUA TENTANGMU</span><span class="p-name">Rindu di Musim Gugur</span><span class="p-desc">Diblokir di Surabaya, jatuh cinta di Telegram.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
+        <button class="komik-pilih" type="button" onclick="pilihKomik('pov')"><span class="p-meta">EPISODE 1 &bull; MUSIK SEMUA TENTANGMU</span><span class="p-name">POV Rizky Ridho</span><span class="p-desc">Ibu di Kasur Sebelah dari sisi Mas Rizky.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
+      </div>
+      <button id="komikBack" class="komik-back hidden" type="button" onclick="kembaliKomik()">&larr; Kembali &mdash; pilih judul lain</button>
+      <div class="comic-card hidden" id="komikCard-ibu"><div class="comic-body">
         <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK SEMUA TENTANGMU &bull; SUDAH TAYANG</div>
         <div class="name">Ibu di Kasur Sebelah, Calon Mertuaku</div>
         <div class="desc">Versi remake: Mbak Holiday tidak berhijab, rambut hitam panjang bergelombang, masuk RS sendirian lalu dijodohkan Ibu di kasur sebelah dengan Mas Rizky, padahal keyakinannya berbeda dengan keluarga Mas Rizky. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe remake juga bisa dibaca di tab sebelah.</div>
@@ -146,7 +161,7 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
         <div class="carousel" data-komik="ibu" data-musik="semua" data-lagu="Semua Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe Remake</button>
       </div></div>
-      <div class="comic-card"><div class="comic-body">
+      <div class="comic-card hidden" id="komikCard-arga"><div class="comic-body">
         <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK MASIH TENTANGMU &bull; SUDAH TAYANG</div>
         <div class="name">Senandung Arga &amp; Nara: Lima Lagu, Satu Ikhlas</div>
         <div class="desc">Arga dan Nara dalam lima lagu, satu ikhlas. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Masih Tentangmu bervokal lagu Bang Best. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
@@ -154,7 +169,7 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
         <div class="carousel" data-komik="arga" data-musik="masih" data-lagu="Masih Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe</button>
       </div></div>
-      <div class="comic-card"><div class="comic-body">
+      <div class="comic-card hidden" id="komikCard-rindu"><div class="comic-body">
         <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK SEMUA TENTANGMU &bull; SUDAH TAYANG</div>
         <div class="name">Rindu di Musim Gugur</div>
         <div class="desc"><i>Diblokir di Surabaya, Jatuh Cinta di Telegram.</i> Rindu berjilbab toska, dari Padang, mantap pilih Kodam V Brawijaya, tapi malah diblokir sesudah penempatan Surabaya. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
@@ -162,7 +177,7 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
         <div class="carousel" data-komik="rindu" data-musik="semua" data-lagu="Semua Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe</button>
       </div></div>
-      <div class="comic-card"><div class="comic-body">
+      <div class="comic-card hidden" id="komikCard-pov"><div class="comic-body">
         <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK SEMUA TENTANGMU &bull; SUDAH TAYANG</div>
         <div class="name">POV Rizky Ridho: Ibu di Kasur Sebelah</div>
         <div class="desc">Cerita yang sama dari sisi Mas Rizky. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe remake juga bisa dibaca di tab sebelah.</div>
@@ -3224,7 +3239,30 @@ function setVersion(v){
    el.innerHTML='';el.appendChild(track);el.appendChild(nav);el.appendChild(label);el.appendChild(audio);
   });
  }
- window.initKomik=function(){document.querySelectorAll('.carousel[data-komik]').forEach(initCarousel)};
+ window.pilihKomik=function(key){
+  document.getElementById('komikPicker').classList.add('hidden');
+  document.getElementById('komikBack').classList.remove('hidden');
+  ['ibu','arga','rindu','pov'].forEach(function(k){
+   var card=document.getElementById('komikCard-'+k);
+   if(card)card.classList.toggle('hidden',k!==key);
+  });
+  var el=document.querySelector('#komikCard-'+key+' .carousel[data-komik]');
+  if(el)initCarousel(el);
+  var sec=document.getElementById('comicSection');
+  if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+ };
+ window.kembaliKomik=function(){
+  document.querySelectorAll('#comicSection audio').forEach(function(a){a.pause()});
+  ['ibu','arga','rindu','pov'].forEach(function(k){
+   var card=document.getElementById('komikCard-'+k);
+   if(card)card.classList.add('hidden');
+  });
+  document.getElementById('komikBack').classList.add('hidden');
+  document.getElementById('komikPicker').classList.remove('hidden');
+  var sec=document.getElementById('comicSection');
+  if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+ };
+ window.initKomik=function(){};
  var orig=window.setVersion;
  if(orig){window.setVersion=function(v){orig(v);if(v==='komik')window.initKomik()}}
  if(location.hash==='#komik'){window.setVersion('komik')}
