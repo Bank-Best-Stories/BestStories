@@ -142,7 +142,7 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
         <span class="v-desc">Semua cerita jadi komik carousel 10 slide per episode yang bisa digeser dengan musik, tayang serentak di web dan semua akun.</span>
       </button>
     </div>
-    <div id="chatSection">
+    <div id="chatSection"><p class="sub">Pilih judulnya dulu, baru cerita WA Universe-nya muncul. WA Universe tayang duluan, versi komik menyusul serentak dengan semua akun.</p>
       <div id="storyList"></div>
     </div>
     <div id="comicSection" class="hidden"><p class="sub">Komik web tayang serentak dengan Instagram, Threads, TikTok, dan Facebook pada jadwal episode itu: pukul 20.55 WIB, 1 episode sehari berurutan. Pilih judulnya dulu, baru komiknya muncul.</p>
@@ -208,7 +208,7 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
       <button class="btn btn-main" id="btnNext">Lanjut →</button>
     </div>
     <div class="controls">
-      <button class="btn btn-soft" id="btnBack">← Daftar Cerita</button>
+      <button class="btn btn-soft" id="btnBack">← Kembali — pilih judul lain</button>
       <button class="btn btn-soft" id="btnRestart">↺ Baca dari Awal</button>
     </div>
     <div class="request">
@@ -3049,18 +3049,27 @@ function storyCard(s,label){
 function renderList(){
   groupOpen=false;
   var box=document.getElementById('storyList');box.innerHTML='';
-  var totalParts=STORIES.slice(0,2).reduce(function(a,s){return a+s.parts.length;},0);
-  var b=el('button','card');
-  b.appendChild(el('div','name',STORY_GROUP.title));
-  b.appendChild(el('div','desc',STORY_GROUP.desc));
-  b.appendChild(el('div','credit','Terinspirasi dari Threads Harilibuuur, lalu dikembangkan oleh Dek M.'));
-  b.appendChild(el('div','meta','2 CERITA • '+totalParts+' BAGIAN'));
-  b.onclick=function(){renderChoices();};
-  box.appendChild(b);
-  var baru=STORIES.filter(function(s){return s.id==='arga-nara';})[0];
-  if(baru)box.appendChild(storyCard(baru));
-  var nara=STORIES.filter(function(s){return s.id==='diblokir-surabaya-telegram';})[0];
-  if(nara)box.appendChild(storyCard(nara));
+  var picker=el('div','komik-picker');
+  picker.setAttribute('aria-label','Pilih judul WA Universe');
+  var urutan=[
+    {id:'calon-mertua',name:'Ibu di Kasur Sebelah',desc:'Ibu di Kasur Sebelah, Calon Mertuaku \u2014 versi remake Mbak Holiday & Mas Rizky.'},
+    {id:'arga-nara',name:'Senandung Arga & Nara',desc:'Lima lagu, satu ikhlas. Arga dan Nara dalam lagu-lagu Bang Best.'},
+    {id:'diblokir-surabaya-telegram',name:'Rindu di Musim Gugur',desc:'Diblokir di Surabaya, jatuh cinta di Telegram.'},
+    {id:'pov-rizky-ridho',name:'POV Rizky Ridho',desc:'Ibu di Kasur Sebelah dari sisi Mas Rizky.'}
+  ];
+  urutan.forEach(function(u){
+    var s=STORIES.filter(function(x){return x.id===u.id;})[0];
+    if(!s)return;
+    var total=s.parts.reduce(function(a,pt){return a+pt.msgs.length;},0);
+    var b=el('button','komik-pilih');b.type='button';
+    b.appendChild(el('span','p-meta','WA UNIVERSE \u2022 '+s.parts.length+' BAGIAN \u2022 '+total+' PESAN CHAT'));
+    b.appendChild(el('span','p-name',u.name));
+    b.appendChild(el('span','p-desc',u.desc));
+    b.appendChild(el('span','p-cta','Baca ceritanya \u2192'));
+    b.onclick=function(){openStory(s);};
+    picker.appendChild(b);
+  });
+  box.appendChild(picker);
 }
 function renderChoices(){
   groupOpen=true;
