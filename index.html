@@ -110,7 +110,8 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
 .carousel-nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
 .carousel-nav button{border:0;border-radius:12px;padding:10px 16px;font-weight:bold;background:linear-gradient(90deg,#d96b84,#2d8c8c);color:#fff;cursor:pointer}
 .carousel-count{font-weight:bold;color:#1f7a7a}
-.komik-musik{width:100%;margin-top:12px}
+.komik-musik{width:100%;margin-top:6px}
+.komik-musik-label{margin-top:14px;font-weight:bold;color:#1f7a7a;font-size:15px}
 .komik-loading{padding:28px 10px;text-align:center;color:#7a5560}
 </style>
 </head>
@@ -142,7 +143,7 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
         <div class="name">Ibu di Kasur Sebelah, Calon Mertuaku</div>
         <div class="desc">Versi remake: Mbak Holiday tidak berhijab, rambut hitam panjang bergelombang, masuk RS sendirian lalu dijodohkan Ibu di kasur sebelah dengan Mas Rizky, padahal keyakinannya berbeda dengan keluarga Mas Rizky. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe remake juga bisa dibaca di tab sebelah.</div>
         <div class="credit">Terinspirasi dari Threads Harilibuuur, lalu dikembangkan oleh Dek M.</div>
-        <div class="carousel" data-komik="ibu" data-musik="semua"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
+        <div class="carousel" data-komik="ibu" data-musik="semua" data-lagu="Semua Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe Remake</button>
       </div></div>
       <div class="comic-card"><div class="comic-body">
@@ -150,7 +151,7 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
         <div class="name">Senandung Arga &amp; Nara: Lima Lagu, Satu Ikhlas</div>
         <div class="desc">Arga dan Nara dalam lima lagu, satu ikhlas. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Masih Tentangmu bervokal lagu Bang Best. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
         
-        <div class="carousel" data-komik="arga" data-musik="masih"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
+        <div class="carousel" data-komik="arga" data-musik="masih" data-lagu="Masih Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe</button>
       </div></div>
       <div class="comic-card"><div class="comic-body">
@@ -158,7 +159,7 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
         <div class="name">Rindu di Musim Gugur</div>
         <div class="desc"><i>Diblokir di Surabaya, Jatuh Cinta di Telegram.</i> Rindu berjilbab toska, dari Padang, mantap pilih Kodam V Brawijaya, tapi malah diblokir sesudah penempatan Surabaya. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
         
-        <div class="carousel" data-komik="rindu" data-musik="semua"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
+        <div class="carousel" data-komik="rindu" data-musik="semua" data-lagu="Semua Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe</button>
       </div></div>
       <div class="comic-card"><div class="comic-body">
@@ -166,7 +167,7 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
         <div class="name">POV Rizky Ridho: Ibu di Kasur Sebelah</div>
         <div class="desc">Cerita yang sama dari sisi Mas Rizky. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe remake juga bisa dibaca di tab sebelah.</div>
         <div class="credit">Terinspirasi dari Threads Harilibuuur, lalu dikembangkan oleh Dek M.</div>
-        <div class="carousel" data-komik="pov" data-musik="semua"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
+        <div class="carousel" data-komik="pov" data-musik="semua" data-lagu="Semua Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe Remake</button>
       </div></div>
     </div>
@@ -3214,10 +3215,13 @@ function setVersion(v){
    function go(d){var i=Math.max(0,Math.min(slides.length-1,idx()+d));track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})}
    btns[0].onclick=function(){go(-1)};btns[1].onclick=function(){go(1)};
    track.onscroll=function(){count.textContent=(idx()+1)+' / '+slides.length};
-   var audio=document.createElement('audio');audio.className='komik-musik';audio.controls=true;audio.loop=true;audio.preload='none';
-   audio.setAttribute('aria-label','Musik komik lagu Bang Best');
-   audio.addEventListener('play',function(){if(!audio.src){loadScript('komik/musik-'+musik+'.js',function(){audio.src=(window.KOMIK_MUSIK||{})[musik]||'';audio.play()})}});
-   el.innerHTML='';el.appendChild(track);el.appendChild(nav);el.appendChild(audio);
+   var lagu=el.dataset.lagu||'';
+   var label=document.createElement('div');label.className='komik-musik-label';
+   label.textContent='\uD83C\uDFB5 Musik: '+lagu+' \u2014 lagu Bang Best (vokal)';
+   var audio=document.createElement('audio');audio.className='komik-musik';audio.controls=true;audio.loop=true;audio.preload='metadata';
+   audio.setAttribute('aria-label','Musik: '+lagu+' lagu Bang Best');
+   loadScript('komik/musik-'+musik+'.js',function(){if(!audio.src)audio.src=(window.KOMIK_MUSIK||{})[musik]||''});
+   el.innerHTML='';el.appendChild(track);el.appendChild(nav);el.appendChild(label);el.appendChild(audio);
   });
  }
  window.initKomik=function(){document.querySelectorAll('.carousel[data-komik]').forEach(initCarousel)};
