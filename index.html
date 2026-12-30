@@ -148,8 +148,8 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
     <div id="comicSection" class="hidden"><p class="sub">Komik web tayang serentak dengan Instagram, Threads, TikTok, dan Facebook pada jadwal episode itu: pukul 20.55 WIB, 1 episode sehari berurutan. Pilih judulnya dulu, baru komiknya muncul.</p>
       <div id="komikPicker" class="komik-picker" role="list" aria-label="Pilih judul komik">
         <button class="komik-pilih" type="button" onclick="pilihKomik('ibu')"><span class="p-meta">EPISODE 1 &bull; MUSIK SEMUA TENTANGMU</span><span class="p-name">Ibu di Kasur Sebelah</span><span class="p-desc">Ibu di Kasur Sebelah, Calon Mertuaku &mdash; versi remake Mbak Holiday &amp; Mas Rizky.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
-        <button class="komik-pilih" type="button" onclick="pilihKomik('arga')"><span class="p-meta">EPISODE 1 &bull; MUSIK MASIH TENTANGMU</span><span class="p-name">Senandung Arga &amp; Nara</span><span class="p-desc">Lima lagu, satu ikhlas. Arga dan Nara dalam lagu-lagu Bang Best.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
-        <button class="komik-pilih" type="button" onclick="pilihKomik('rindu')"><span class="p-meta">EPISODE 1 &bull; MUSIK SEMUA TENTANGMU</span><span class="p-name">Rindu di Musim Gugur</span><span class="p-desc">Diblokir di Surabaya, jatuh cinta di Telegram.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
+        <button class="komik-pilih" type="button" onclick="pilihKomik('arga')"><span class="p-meta">EPISODE 2 &bull; MUSIK TERULANG LAGI</span><span class="p-name">Senandung Arga &amp; Nara</span><span class="p-desc">Episode 2 Bab Terulang Lagi. Lima lagu, satu ikhlas.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
+        <button class="komik-pilih" type="button" onclick="pilihKomik('rindu')"><span class="p-meta">EPISODE 2 &bull; MUSIK SEMUA TENTANGMU</span><span class="p-name">Rindu di Musim Gugur</span><span class="p-desc">Episode 2 kilas balik Padang 1998. Diblokir di Surabaya, jatuh cinta di Telegram.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
         <button class="komik-pilih" type="button" onclick="pilihKomik('pov')"><span class="p-meta">EPISODE 1 &bull; MUSIK SEMUA TENTANGMU</span><span class="p-name">POV Rizky Ridho</span><span class="p-desc">Ibu di Kasur Sebelah dari sisi Mas Rizky.</span><span class="p-cta">Baca komiknya &rarr;</span></button>
       </div>
       <button id="komikBack" class="komik-back hidden" type="button" onclick="kembaliKomik()">&larr; Kembali &mdash; pilih judul lain</button>
@@ -162,19 +162,21 @@ h1 .gold{background:linear-gradient(90deg,#c2546e,#2d8c8c);-webkit-background-cl
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe Remake</button>
       </div></div>
       <div class="comic-card hidden" id="komikCard-arga"><div class="comic-body">
-        <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK MASIH TENTANGMU &bull; SUDAH TAYANG</div>
+        <div class="meta">EPISODE 2 &bull; 10 SLIDE BISA DIGESER + MUSIK TERULANG LAGI &bull; SUDAH TAYANG</div>
         <div class="name">Senandung Arga &amp; Nara: Lima Lagu, Satu Ikhlas</div>
-        <div class="desc">Arga dan Nara dalam lima lagu, satu ikhlas. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Masih Tentangmu bervokal lagu Bang Best. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
-        
-        <div class="carousel" data-komik="arga" data-musik="masih" data-lagu="Masih Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
+        <div class="desc"><i>Episode 2 — Bab 2: Terulang Lagi.</i> Satu intro lagu saja cukup membuat Nara berhenti di belakang keramaian taman. Dulu ia duduk paling depan, sekarang ia sembunyi karena takut nggak bisa pergi lagi. Carousel 10 slide bisa digeser dengan musik Terulang Lagi vokal asli Bang Best. Episode 1 ada di bawahnya. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
+        <div class="carousel" data-komik="arga" data-episode="2" data-musik="terulang" data-lagu="Terulang Lagi"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
+        <div class="meta" style="margin-top:18px">EPISODE 1 &bull; BAB 1: MASIH TENTANGMU</div>
+        <div class="carousel" data-komik="arga" data-episode="1" data-musik="masih" data-lagu="Masih Tentangmu"><div class="komik-loading">Memuat Episode 1&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe</button>
       </div></div>
       <div class="comic-card hidden" id="komikCard-rindu"><div class="comic-body">
-        <div class="meta">EPISODE 1 &bull; 10 SLIDE BISA DIGESER + MUSIK SEMUA TENTANGMU &bull; SUDAH TAYANG</div>
+        <div class="meta">EPISODE 2 &bull; 10 SLIDE BISA DIGESER + MUSIK SEMUA TENTANGMU &bull; SUDAH TAYANG</div>
         <div class="name">Rindu di Musim Gugur</div>
-        <div class="desc"><i>Diblokir di Surabaya, Jatuh Cinta di Telegram.</i> Rindu berjilbab toska, dari Padang, mantap pilih Kodam V Brawijaya, tapi malah diblokir sesudah penempatan Surabaya. Komik Episode 1 sudah tayang dan bisa dibaca di sini, carousel 10 slide yang bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
-        
-        <div class="carousel" data-komik="rindu" data-musik="semua" data-lagu="Semua Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
+        <div class="desc"><i>Episode 2 — Kilas balik: Padang, 1998.</i> Umur 5 tahun Rindu tinggal sama nenek, tahun 2009 baru masuk SMK ibu menangis karena ayah nikah lagi. Rindu dewasa berjilbab toska belajar berdiri sendiri sampai Fajar di Jawa datang. Carousel 10 slide bisa digeser dengan musik Semua Tentangmu lagu Bang Best. Episode 1 ada di bawahnya. Versi WA Universe juga bisa dibaca di tab sebelah.</div>
+        <div class="carousel" data-komik="rindu" data-episode="2" data-musik="semua" data-lagu="Semua Tentangmu"><div class="komik-loading">Ketuk tab Versi Komik untuk memuat slide&hellip;</div></div>
+        <div class="meta" style="margin-top:18px">EPISODE 1 &bull; DIBLOKIR DI SURABAYA, JATUH CINTA DI TELEGRAM</div>
+        <div class="carousel" data-komik="rindu" data-episode="1" data-musik="semua" data-lagu="Semua Tentangmu"><div class="komik-loading">Memuat Episode 1&hellip;</div></div>
         <button class="comic-btn" type="button" onclick="setVersion('chat')">💬 Baca Versi WA Universe</button>
       </div></div>
       <div class="comic-card hidden" id="komikCard-pov"><div class="comic-body">
@@ -3225,10 +3227,10 @@ function setVersion(v){
  function loadScript(src,cb){if(loaded[src])return cb();var sc=document.createElement('script');sc.src=src;sc.onload=function(){loaded[src]=1;cb()};sc.onerror=function(){cb()};document.head.appendChild(sc)}
  function initCarousel(el){
   if(el.dataset.ready)return;el.dataset.ready='1';
-  var key=el.dataset.komik,musik=el.dataset.musik;
+  var key=el.dataset.komik,musik=el.dataset.musik,ep=el.dataset.episode||'1',storeKey=ep==='1'?key:key+'-ep'+ep;
   el.innerHTML='<div class="komik-loading">Memuat komik&hellip;</div>';
-  loadScript('komik/'+key+'-ep1.js',function(){
-   var slides=(window.KOMIK_SLIDES||{})[key]||[];
+  loadScript('komik/'+key+'-ep'+ep+'.js',function(){
+   var slides=(window.KOMIK_SLIDES||{})[storeKey]||[];
    if(!slides.length){el.innerHTML='<div class="komik-loading">Slide belum termuat, coba muat ulang halaman.</div>';return}
    var track=document.createElement('div');track.className='carousel-track';
    slides.forEach(function(src,i){var img=document.createElement('img');img.src=src;img.alt='Slide '+(i+1)+' dari '+slides.length;img.loading=i?'lazy':'eager';track.appendChild(img)});
@@ -3255,8 +3257,7 @@ function setVersion(v){
    var card=document.getElementById('komikCard-'+k);
    if(card)card.classList.toggle('hidden',k!==key);
   });
-  var el=document.querySelector('#komikCard-'+key+' .carousel[data-komik]');
-  if(el)initCarousel(el);
+  document.querySelectorAll('#komikCard-'+key+' .carousel[data-komik]').forEach(function(el){initCarousel(el)});
   var sec=document.getElementById('comicSection');
   if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
  };
